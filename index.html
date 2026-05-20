@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfect Reveal Planners | Crafting Magical Surprise Experiences</title>
+    <style>
+        /* --- Reset & Global Styles --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0b0b0b;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* --- Color Palette Variables --- */
+        :root {
+            --gold: linear-gradient(135deg, #dfba6b 0%, #be9648 50%, #916c26 100%);
+            --gold-solid: #dfba6b;
+            --dark-bg: #121212;
+            --card-bg: #1a1a1a;
+            --pink-accent: #f3a3b2;
+        }
+
+        /* --- Smooth Fade-In Animation --- */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes goldGlow {
+            0% { box-shadow: 0 0 5px rgba(223, 186, 107, 0.2); }
+            50% { box-shadow: 0 0 20px rgba(223, 186, 107, 0.6); }
+            100% { box-shadow: 0 0 5px rgba(223, 186, 107, 0.2); }
+        }
+
+        /* --- Header / Navigation --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: rgba(11, 11, 11, 0.95);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(223, 186, 107, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            background: var(--gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo span {
+            color: var(--pink-accent);
+            -webkit-text-fill-color: var(--pink-accent);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 120px 20px 60px 20px;
+            background: radial-gradient(circle at center, #241d11 0%, #0b0b0b 70%);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            letter-spacing: 4px;
+            margin-bottom: 10px;
+            animation: fadeInUp 1s ease-out;
+            background: var(--gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #cccccc;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        .cta-btn {
+            background: var(--gold);
+            color: #000;
+            padding: 15px 35px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(223, 186, 107, 0.3);
+            animation: fadeInUp 1.4s ease-out;
+        }
+
+        .cta-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(223, 186, 107, 0.6);
+        }
+
+        /* --- Pricing/Packages Section --- */
+        .packages-section {
+            padding: 80px 8%;
+            background-color: #0b0b0b;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            letter-spacing: 3px;
+            margin-bottom: 50px;
+            background: var(--gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        /* --- Card Styles & Hover Effects --- */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(223, 186, 107, 0.2);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: left;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold-solid);
+            box-shadow: 0 10px 30px rgba(223, 186, 107, 0.15);
+        }
+
+        /* Highlighted Platinum Card */
+        .card.featured {
+            border: 2px solid var(--gold-solid);
+            background: linear-gradient(180deg, #221a0f 0%, #1a1a1a 100%);
+            animation: goldGlow 3s infinite;
+        }
+
+        .badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--gold);
+            color: #000;
+            padding: 5px 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            border-radius: 20px;
+            letter-spacing: 1px;
+        }
+
+        .card h3 {
+            font-size: 1.6rem;
+            color: var(--gold-solid);
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .price {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #ffffff;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(223, 186, 107, 0.2);
+            padding-bottom: 15px;
+        }
+
+        .card ul {
+            list-style: none;
+        }
+
+        .card ul li {
+            margin-bottom: 12px;
+            color: #dddddd;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .card ul li::before {
+            content: "✨";
+            margin-right: 10px;
+            font-size: 0.85rem;
+        }
+
+        /* --- Sign Up / Lead Generation Form --- */
+        .signup-section {
+            padding: 100px 20px;
+            background: radial-gradient(circle at center, #1a150e 0%, #0b0b0b 80%);
+            text-align: center;
+        }
+
+        .form-container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(223, 186, 107, 0.3);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+
+        .form-container h2 {
+            font-size: 2rem;
+            color: var(--gold-solid);
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .form-container p {
+            color: #aaa;
+            margin-bottom: 25px;
+            font-size: 0.95rem;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #dfba6b;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 12px 15px;
+            background: #0b0b0b;
+            border: 1px solid rgba(223, 186, 107, 0.4);
+            border-radius: 8px;
+            color: #fff;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:focus, .input-group select:focus {
+            outline: none;
+            border-color: var(--gold-solid);
+            box-shadow: 0 0 10px rgba(223, 186, 107, 0.3);
+        }
+
+        .submit-btn {
+            width: 100%;
+            background: var(--gold);
+            color: #000;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+        }
+
+        .submit-btn:hover {
+            background: #dfba6b;
+            box-shadow: 0 5px 15px rgba(223, 186, 107, 0.4);
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: #060606;
+            border-top: 1px solid rgba(223, 186, 107, 0.1);
+            color: #666;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .grid { grid-template-columns: 1fr; }
+            header { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">PERFECT REVEAL<span>❤</span></div>
+    </header>
+
+    <section class="hero">
+        <h1>PERFECT REVEAL PLANNERS</h1>
+        <p>WE PLAN. YOU GET THE MAGIC.</p>
+        <a href="#signup" class="cta-btn">Book Your Magical Experience</a>
+    </section>
+
+    <section class="packages-section">
+        <h2 class="section-title">Exclusive Surprise Packages</h2>
+        <div class="grid">
+            
+            <div class="card">
+                <h3>Plan Base</h3>
+                <div class="price">₹1199</div>
+                <ul>
+                    <li>Customized Cake</li>
+                    <li>Surprise Gift</li>
+                    <li>Flower Bouquet 💐</li>
+                    <li>Complimentary Gift</li>
+                    <li>Surprise at Doorstep</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Plan Gold</h3>
+                <div class="price">₹1549</div>
+                <ul>
+                    <li>Customized Cake</li>
+                    <li>Surprise Gift</li>
+                    <li>Rose Bouquet 💐</li>
+                    <li>Photo Frame (8x12)</li>
+                    <li>Complimentary Gift</li>
+                    <li>Surprise at Doorstep</li>
+                </ul>
+            </div>
+
+            <div class="card featured">
+                <div class="badge">MOST POPULAR</div>
+                <h3>Plan Platinum</h3>
+                <div class="price">₹2149</div>
+                <ul>
+                    <li>Customized Cake</li>
+                    <li>2 Premium Gifts</li>
+                    <li>Elegant Rose Bouquet</li>
+                    <li>Fresh Rose Flowers 🌹</li>
+                    <li>Grand Photo Frame (12x24)</li>
+                    <li>Complimentary Gift</li>
+                    <li>Surprise at Doorstep</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Teddy Plan I</h3>
+                <div class="price">₹1549</div>
+                <ul>
+                    <li>Surprise Gift 🎁</li>
+                    <li>Customized Cake</li>
+                    <li>Flower Bouquet 💐</li>
+                    <li>Teddy Man Surprise 🧸</li>
+                    <li>Complimentary Gift</li>
+                    <li>Surprise at Doorstep</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Teddy Plan II</h3>
+                <div class="price">₹1849</div>
+                <ul>
+                    <li>Premium Gift 🎁</li>
+                    <li>Customized Cake 🎂</li>
+                    <li>Rose Flower Bouquet 💐</li>
+                    <li>Beautiful Photo Frame 🖼</li>
+                    <li>Teddy Man Surprise 🧸</li>
+                    <li>Complimentary Gift 💞</li>
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="signup-section" id="signup">
+        <div class="form-container">
+            <h2>Let's Plan the Magic</h2>
+            <p>Sign up now to lock in these pricing plans and start customization.</p>
+            <form action="#" method="POST" onsubmit="alert('Thank you for choosing the magic! We will contact you soon.'); return false;">
+                <div class="input-group">
+                    <label for="name">YOUR NAME</label>
+                    <input type="text" id="name" required placeholder="Enter your full name">
+                </div>
+                <div class="input-group">
+                    <label for="phone">CONTACT NUMBER</label>
+                    <input type="tel" id="phone" required placeholder="Enter your mobile number">
+                </div>
+                <div class="input-group">
+                    <label for="package">SELECT YOUR PLAN</label>
+                    <select id="package" required>
+                        <option value="" disabled selected>Choose a package</option>
+                        <option value="base">Plan Base — ₹1199</option>
+                        <option value="gold">Plan Gold — ₹1549</option>
+                        <option value="platinum">Plan Platinum — ₹2149</option>
+                        <option value="teddy1">Teddy Plan I — ₹1549</option>
+                        <option value="teddy2">Teddy Plan II — ₹1849</option>
+                    </select>
+                </div>
+                <button type="submit" class="submit-btn">Secure My Booking</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Perfect Reveal Planners. Crafting Magical Surprise Experiences. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
